@@ -22,6 +22,8 @@ import java.util.stream.Collectors;
 @Service
 public class AnnualReportServiceImpl implements AnnualReportService {
 
+    private static final int ANNUAL_REPORT_YEAR = 2026;
+
     private final Logger logger = LoggerFactory.getLogger(AnnualReportServiceImpl.class);
 
     @Autowired
@@ -103,10 +105,8 @@ public class AnnualReportServiceImpl implements AnnualReportService {
     }
 
     private BlogAnnualReport getAnnualReport(String domainName, Blog blog) {
-        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
-
         BlogAnnualReport report = new BlogAnnualReport();
-        report.setYear(currentYear);
+        report.setYear(ANNUAL_REPORT_YEAR);
         report.setBlogDomainName(domainName);
         report.setBlogName(blog.getName());
         report.setBlogCollectedAt(CommonUtils.dateCommonFormatDisplay(blog.getCollectedAt()));
@@ -119,14 +119,14 @@ public class AnnualReportServiceImpl implements AnnualReportService {
         String collectedAtExceedPercent = getCollectedAtExceedPercent(blog.getCollectedAt());
         report.setCollectedAtExceedPercent(collectedAtExceedPercent);
 
-        Date currentYearFirstDay = getCurrentYearFirstDay();
+        Date annualReportFirstDay = getAnnualReportFirstDay();
 
         // joinedAfterStartDay
-        boolean joinedAfterStartDay = blog.getCollectedAt().after(currentYearFirstDay);
+        boolean joinedAfterStartDay = blog.getCollectedAt().after(annualReportFirstDay);
         report.setJoinedAfterYearStartDay(joinedAfterStartDay);
 
         // startDate
-        Date startDate = joinedAfterStartDay ? blog.getCollectedAt() : currentYearFirstDay;
+        Date startDate = joinedAfterStartDay ? blog.getCollectedAt() : annualReportFirstDay;
 
         // friend links
         MyFriendLinks myFriendLinks = friendLinkService.getMyFriendLinks(domainName);
@@ -151,7 +151,7 @@ public class AnnualReportServiceImpl implements AnnualReportService {
         report.setPostSummary(postSummary);
 
         // postCountExceedPercent
-        String postCountExceedPercent = getPostCountExceedPercent(currentYearFirstDay, postCountTillNow);
+        String postCountExceedPercent = getPostCountExceedPercent(annualReportFirstDay, postCountTillNow);
         report.setPostCountExceedPercent(postCountExceedPercent);
 
         // accessCountTillNow
@@ -159,7 +159,7 @@ public class AnnualReportServiceImpl implements AnnualReportService {
         report.setAccessCountTillNow(accessCountTillNow);
 
         // accessCountExceedPercent
-        String accessCountExceedPercent = getAccessCountExceedPercent(currentYearFirstDay, accessCountTillNow);
+        String accessCountExceedPercent = getAccessCountExceedPercent(annualReportFirstDay, accessCountTillNow);
         report.setAccessCountExceedPercent(accessCountExceedPercent);
 
         // maxMonthPublish
@@ -221,9 +221,10 @@ public class AnnualReportServiceImpl implements AnnualReportService {
         return report;
     }
 
-    private Date getCurrentYearFirstDay() {
+    private Date getAnnualReportFirstDay() {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(new Date());
+        calendar.set(Calendar.YEAR, ANNUAL_REPORT_YEAR);
         calendar.set(Calendar.MONTH, 0);
         calendar.set(Calendar.DAY_OF_MONTH, 1);
 

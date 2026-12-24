@@ -1,5 +1,6 @@
 package com.boyouquan.controller;
 
+import com.boyouquan.model.BlogAnnualReport;
 import com.boyouquan.service.AnnualReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,13 @@ public class AnnualReportController {
     @GetMapping("")
     public ResponseEntity<String> getAnnualReport(@RequestParam("domainName") String domainName) {
         String annualReport = annualReportService.getAnnualReport(domainName);
+
+        return ResponseEntity.ok(annualReport);
+    }
+
+    @GetMapping("/json")
+    public ResponseEntity<?> getAnnualReportJson(@RequestParam("domainName") String domainName) {
+        BlogAnnualReport annualReport = annualReportService.getAnnualReportJson(domainName);
 
         return ResponseEntity.ok(annualReport);
     }

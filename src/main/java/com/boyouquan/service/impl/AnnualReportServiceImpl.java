@@ -46,31 +46,22 @@ public class AnnualReportServiceImpl implements AnnualReportService {
     private final int[] THRESHOLDS = {5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95};
     private final String[] PERCENTAGES = {"95%", "90%", "85%", "80%", "75%", "70%", "65%", "60%", "65%", "50%", "45%", "40%", "35%", "30%", "25%", "20%", "15%", "10%", "5%"};
 
-    private final List<String> SPONSORS_2025 = List.of(
-            "ncnccn.cn",
-            "www.xcbtmw.com",
-            "suiyan.cc",
-            "wiki.eryajf.net",
-            "aloner.ink",
-            "uuanqin.top",
-            "xyzbz.cn",
-            "blog.shi.wiki",
-            "vindlog.com",
-            "blog.yzlog.top",
-            "blog.1edg.cn",
-            "zhoutian.com",
-            "www.kulafan.com",
-            "vrast.cn",
-            "blog.lichenghao.cn",
-            "www.yingyu5658.me",
-            "www.edzbe.com",
-            "ddbzhou.com",
-            "wxsnote.cn",
-            "lhasa.icu",
-            "www.memxb.top"
+    private final List<String> SPONSORS_2026 = List.of(
+            "www.xiangshitan.com",
+            "mooe.ren",
+            "www.qynest.cn",
+            "lhdrc.com",
+            "airy.ink",
+            "koxiuqiu.cn",
+            "99887766554433221100.cn",
+            "blog.liseezn.top",
+            "zhongxiaojie.cn",
+            "liuqingwushui.top",
+            "xuexb.com",
+            "www.lybblog.cn"
     );
 
-    private final String SUMMARY_FILE_2025 = "annual-reports/2025/summary.json";
+    private final String SUMMARY_FILE_2026 = "annual-reports/2026/summary.json";
 
     @Override
     public String getAnnualReport(String domainName) {
@@ -83,6 +74,17 @@ public class AnnualReportServiceImpl implements AnnualReportService {
         BlogAnnualReport annualReport = getAnnualReport(domainName, blog);
 
         return emailService.getBlogAnnualReport(annualReport);
+    }
+
+    @Override
+    public BlogAnnualReport getAnnualReportJson(String domainName) {
+        Blog blog = blogService.getByDomainName(domainName);
+        if (null == blog) {
+            return null;
+        }
+
+        // get annual report
+        return getAnnualReport(domainName, blog);
     }
 
     @Override
@@ -214,7 +216,7 @@ public class AnnualReportServiceImpl implements AnnualReportService {
         report.setPlanetShuttleInitiatedCount(planetShuttleInitiatedCount);
 
         // isSponsor
-        report.setSponsor(isSponsor(domainName, SPONSORS_2025));
+        report.setSponsor(isSponsor(domainName, SPONSORS_2026));
 
         return report;
     }
@@ -376,7 +378,7 @@ public class AnnualReportServiceImpl implements AnnualReportService {
     }
 
     private String getPostSummary(String domainName) {
-        String summaryFile = ResourceFileHelper.readResourceFileAsString(SUMMARY_FILE_2025);
+        String summaryFile = ResourceFileHelper.readResourceFileAsString(SUMMARY_FILE_2026);
         List<PostSummary> postSummaries = ObjectUtil.jsonToList(summaryFile, new TypeReference<>() {
         });
 

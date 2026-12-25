@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @Component
 public class AnnualReportScheduler {
@@ -21,7 +22,7 @@ public class AnnualReportScheduler {
     @Autowired
     private AnnualReportService annualReportService;
 
-//    @Scheduled(cron = "0 0 13 23 12 ?")
+//    @Scheduled(cron = "0 0 12 25 12 ?")
     public void sendAnnualReports() {
         logger.info("annual report scheduler start!");
 
@@ -32,6 +33,7 @@ public class AnnualReportScheduler {
             logger.info("send annual report for {}", blog.getDomainName());
             try {
                 annualReportService.sendAnnualReport(blog.getDomainName());
+                TimeUnit.SECONDS.sleep(3);
             } catch (Exception e) {
                 logger.error(e.getMessage(), e);
             }
